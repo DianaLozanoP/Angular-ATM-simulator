@@ -1,0 +1,50 @@
+.access-page {
+  max-width: 320px;
+  margin: 80px auto;
+  padding: 32px;
+  border-radius: 12px;
+  background: #1e1e2f;
+  color: #fff;
+  text-align: center;
+  font-family: sans-serif;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.pin-input-group input {
+  width: 100%;
+  padding: 12px;
+  font-size: 18px;
+  text-align: center;
+  border-radius: 6px;
+  border: none;
+  margin: 16px 0;
+  letter-spacing: 8px;
+}
+
+.error-message {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #4dabf7;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+.attempts-left {
+  margin-top: 16px;
+  font-size: 13px;
+  opacity: 0.7;
+}

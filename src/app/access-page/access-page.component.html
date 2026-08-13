@@ -1,0 +1,30 @@
+<div class="access-page">
+  <h1>Welcome</h1>
+  <p>Please enter your PIN to continue</p>
+
+  <div class="pin-input-group">
+    <input
+      type="password"
+      maxlength="4"
+      placeholder="Enter 4-digit PIN"
+      #pinInput
+      (input)="onPinChange(pinInput.value)"
+    />
+  </div>
+
+  <button *ngIf="pin.length === 4 && attemptsLeft > 0" (click)="onEnterPin()">
+    Enter
+  </button>
+
+  <div class="error-message" *ngIf="correctPin === 'incorrect' && attemptsLeft > 0">
+    Incorrect PIN. Please try again.
+  </div>
+  <div class="error-message" *ngIf="correctPin === 'incorrect' && attemptsLeft === 0">
+    You run out of attempts. Please contact support.
+  </div>
+
+
+  <p class="attempts-left" *ngIf="attemptsLeft > 0">
+    Attempts remaining: {{ attemptsLeft }}
+  </p>
+</div>
