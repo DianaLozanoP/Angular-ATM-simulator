@@ -1,1 +1,44 @@
-<p>checking-account works!</p>
+<div class="checking-account-view">
+  <h2>Checking Account</h2>
+
+  <section class="account-summary">
+    <p>Account Number: {{ checkingAccountNumber }}</p>
+    <p>Current Balance: {{ checkingBalance }}</p>
+  </section>
+
+  <section class="account-actions">
+    <button (click)="showWithdrawalForm = true ; showDepositForm = false">Withdraw</button>
+    <button (click)="showDepositForm = true ; showWithdrawalForm = false">Deposit</button>
+  </section>
+
+  <div class="withdrawal-form" *ngIf="showWithdrawalForm">
+    <h3>Withdraw Funds</h3>
+    <form [formGroup]="withdrawalForm" (ngSubmit)="onSubmitWithdrawal()">
+      <div class="form-group">
+        <label for="withdrawalAmount">Amount</label>
+        <input id="withdrawalAmount" type="number" formControlName="amount" placeholder="$0.00" />
+      </div>
+      <div class="form-actions">
+        <button type="submit" [disabled]="withdrawalForm.invalid">Confirm Withdrawal</button>
+        <button type="button" (click)="showWithdrawalForm = false">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="deposit-form" *ngIf="showDepositForm">
+    <h3>Deposit Funds</h3>
+    <form [formGroup]="depositForm" (ngSubmit)="onSubmitDeposit()">
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" formControlName="amount" placeholder="$0.00" />
+      </div>
+      <div class="form-actions">
+        <button type="submit" [disabled]="depositForm.invalid">Confirm Deposit</button>
+        <button type="button" (click)="showDepositForm = false">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <button (click)="onBackToMenu()">Back to Main Menu</button>
+  <button (click)="logOut()">Exit / Log Out</button>
+</div>

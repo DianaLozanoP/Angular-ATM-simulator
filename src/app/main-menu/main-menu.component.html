@@ -4,11 +4,11 @@
 
   <div class="balances">
     <div class="balance-card">
-      <h3>Savings Account</h3>
+      <button (click)="navigateToSavingsAccount()">Savings Account</button>
       <p class="balance-amount">${{ savingsBalance }}</p>
     </div>
     <div class="balance-card">
-      <h3>Checking Account</h3>
+      <button (click)="navigateToCheckingAccount()">Checking Account</button>
       <p class="balance-amount">${{ checkingBalance }}</p>
     </div>
   </div>

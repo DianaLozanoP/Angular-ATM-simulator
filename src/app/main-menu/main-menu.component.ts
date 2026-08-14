@@ -38,34 +38,43 @@ export class MainMenuComponent {
     });
   }
 
-  onSubmitWithdrawal() {
-    if (this.withdrawalForm.valid) { 
-      if (this.withdrawalForm.value.accountType === 'checking') {
-        console.log(this.withdrawalForm.value.amount)
-        this.accountService.updateCheckingBalance(-this.withdrawalForm.value.amount);
-        this.checkingBalance = this.accountService.getCheckingBalance();
-      } else if (this.withdrawalForm.value.accountType === 'savings') {
-        this.accountService.updateSavingsBalance(-this.withdrawalForm.value.amount);
-        this.savingsBalance = this.accountService.getSavingsBalance();
-      }
-      this.withdrawalForm.reset();
-      this.showWithdrawalForm = false;
-    }
+  navigateToCheckingAccount() {
+    this.router.navigate(['/checking-account']);
   }
 
-  onSubmitDeposit() {
-    if (this.depositForm.valid) { 
-      if (this.depositForm.value.accountType === 'checking') {
-        this.accountService.updateCheckingBalance(this.depositForm.value.amount);
-        this.checkingBalance = this.accountService.getCheckingBalance();
-      } else if (this.depositForm.value.accountType === 'savings') {
-        this.accountService.updateSavingsBalance(this.depositForm.value.amount);
-        this.savingsBalance = this.accountService.getSavingsBalance();
-      }
-      this.depositForm.reset();
-      this.showDepositForm = false;
-    }
+  navigateToSavingsAccount() {
+    this.router.navigate(['/savings-account']);
   }
+
+  onSubmitWithdrawal() {
+  if (this.withdrawalForm.valid) { 
+    const amount = Number(this.withdrawalForm.value.amount);
+    if (this.withdrawalForm.value.accountType === 'checking') {
+      this.accountService.updateCheckingBalance(-amount);
+      this.checkingBalance = this.accountService.getCheckingBalance();
+    } else if (this.withdrawalForm.value.accountType === 'savings') {
+      this.accountService.updateSavingsBalance(-amount);
+      this.savingsBalance = this.accountService.getSavingsBalance();
+    }
+    this.withdrawalForm.reset();
+    this.showWithdrawalForm = false;
+  }
+}
+
+onSubmitDeposit() {
+  if (this.depositForm.valid) { 
+    const amount = Number(this.depositForm.value.amount);
+    if (this.depositForm.value.accountType === 'checking') {
+      this.accountService.updateCheckingBalance(amount);
+      this.checkingBalance = this.accountService.getCheckingBalance();
+    } else if (this.depositForm.value.accountType === 'savings') {
+      this.accountService.updateSavingsBalance(amount);
+      this.savingsBalance = this.accountService.getSavingsBalance();
+    }
+    this.depositForm.reset();
+    this.showDepositForm = false;
+  }
+}
 
   logOut() {
     console.log('User logged out');
