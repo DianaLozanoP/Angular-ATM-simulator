@@ -1,1 +1,74 @@
-<p>main-menu works!</p>
+<div class="main-menu">
+  <h1>Welcome back!</h1>
+  <p>What would you like to do today?</p>
+
+  <div class="balances">
+    <div class="balance-card">
+      <h3>Savings Account</h3>
+      <p class="balance-amount">${{ savingsBalance }}</p>
+    </div>
+    <div class="balance-card">
+      <h3>Checking Account</h3>
+      <p class="balance-amount">${{ checkingBalance }}</p>
+    </div>
+  </div>
+
+  <div class="menu-actions">
+    <button (click)="showWithdrawalForm = true ; showDepositForm = false">Withdraw</button>
+    <button (click)="showDepositForm = true ; showWithdrawalForm = false">Deposit</button>
+    <button (click)="logOut()">Exit / Log Out</button>
+  </div>
+
+  <div class="withdrawal-form" *ngIf="showWithdrawalForm">
+    <h3>Withdraw Funds</h3>
+
+    <form [formGroup]="withdrawalForm" (ngSubmit)="onSubmitWithdrawal()">
+      <div class="form-group">
+        <label for="withdrawalAccountType">Account</label>
+        <select id="withdrawalAccountType" formControlName="accountType">
+          <option value="" disabled selected>Select account</option>
+          <option *ngFor="let account of accountType" [ngValue]="account">
+            {{ account }}
+            </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="withdrawalAmount">Amount</label>
+        <input id="withdrawalAmount" type="number" formControlName="amount" placeholder="$0.00" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="withdrawalForm.invalid">Confirm Withdrawal</button>
+        <button type="button" (click)="showWithdrawalForm = false">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="deposit-form" *ngIf="showDepositForm">
+    <h3>Deposit Funds</h3>
+
+    <form [formGroup]="depositForm" (ngSubmit)="onSubmitDeposit()">
+      <div class="form-group">
+        <label for="depositAccountType">Account</label>
+        <select id="depositAccountType" formControlName="accountType">
+          <option value="" disabled selected>Select account</option>
+          <option *ngFor="let account of accountType" [ngValue]="account">
+            {{ account }}
+            </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" formControlName="amount" placeholder="$0.00" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="depositForm.invalid">Confirm Deposit</button>
+        <button type="button" (click)="showDepositForm = false">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+</div>

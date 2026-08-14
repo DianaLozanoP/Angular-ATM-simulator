@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {NgIf} from '@angular/common';
+import {Router} from '@angular/router';
 
 
 @Component({
@@ -9,10 +10,13 @@ import {NgIf} from '@angular/common';
   templateUrl: './access-page.component.html',
   styleUrl: './access-page.component.css'
 })
+
 export class AccessPageComponent {
   pin :string = '';
   correctPin: 'idle' | 'correct' | 'incorrect' = 'idle';
   attemptsLeft: number = 3;
+
+  private router = inject(Router); 
 
   onPinChange(value: string) {
     this.pin = value;
@@ -22,6 +26,7 @@ export class AccessPageComponent {
     if (this.pin === '1234') {
       this.correctPin = 'correct';
       console.log('Correct PIN entered');
+      this.router.navigate(['/main-menu']);
     } else {
       this.correctPin = 'incorrect';
       this.attemptsLeft--;
